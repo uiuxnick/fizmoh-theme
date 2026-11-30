@@ -1,0 +1,38 @@
+/* POS, CRM, Helpdesk and the HR apps. They are separate pages, so inject.py adds this file to them. Light mode only. */
+html:not([data-theme="dark"]) {
+  --fz-navy: #0a1b4d; --fz-blue: #2450d6; --fz-blue-dark: #1b3fae; --fz-brand: #133a96; --fz-soft: #e8eeff; --fz-line: #e5eaf5;
+
+  body, body button, body input, body select, body textarea { font-family: "FZ Arabic", InterVariable, InterVar, Inter, sans-serif; }
+  body h1, body h2, body h3 { font-family: "FZ Arabic", "FZ Heading", InterVariable, Inter, sans-serif; letter-spacing: -.012em; }
+  ::selection { background: #cfdcff; }
+
+  /* main buttons and switches */
+  body :is(button, a):is(.bg-surface-gray-10, .bg-surface-gray-7.text-ink-white, .bg-gray-900, .bg-blue-600, .bg-blue-500) {
+    background-color: var(--fz-blue) !important; color: #fff !important; box-shadow: 0 2px 6px rgba(36, 80, 214, .28);
+  }
+  body :is(button, a):is(.bg-surface-gray-10, .bg-surface-gray-7.text-ink-white, .bg-gray-900, .bg-blue-600, .bg-blue-500):hover:not(:disabled) {
+    background-color: var(--fz-blue-dark) !important;
+  }
+  body :is(button, a):is(.bg-surface-gray-10, .bg-surface-gray-7.text-ink-white, .bg-gray-900, .bg-blue-600, .bg-blue-500):disabled { opacity: .5; box-shadow: none; }
+  body button.rounded { border-radius: 9px; }
+  body :is(input, textarea, select):not([type="checkbox"], [type="radio"], [type="range"]):focus {
+    border-color: var(--fz-blue) !important; box-shadow: 0 0 0 3px #dce6ff !important; outline: 0;
+  }
+  body input[type="checkbox"], body input[type="radio"] { accent-color: var(--fz-blue); color: var(--fz-blue); }
+
+  /* CRM and Helpdesk sidebar */
+  body [data-slot="sidebar"] {
+    --surface-sidebar: #0a1b4d; --surface-base: #0a1b4d;
+    --surface-gray-1: rgba(255, 255, 255, .05); --surface-gray-2: rgba(255, 255, 255, .09); --surface-gray-3: rgba(255, 255, 255, .13); --surface-gray-4: rgba(255, 255, 255, .18);
+    --surface-elevation-2: rgba(255, 255, 255, .1); --surface-elevation-3: #2450d6;
+    --ink-gray-4: #7f8fc4; --ink-gray-5: #9dabd8; --ink-gray-6: #b9c6ee; --ink-gray-7: #c7d3f5; --ink-gray-8: #e6ecff; --ink-gray-9: #fff;
+    --outline-gray-1: #1d3370; --outline-gray-2: #2a427f;
+    background: var(--fz-navy) !important; color: #c7d3f5;
+  }
+  body [data-slot="sidebar"] [data-slot="sidebar-item"] { border-radius: 9px; height: 2rem; }
+  body [data-slot="sidebar"] [data-slot="sidebar-item"][data-state="active"] { background: var(--fz-blue) !important; color: #fff; box-shadow: 0 6px 16px rgba(36, 80, 214, .4); }
+  body [data-slot="sidebar"] [data-slot="sidebar-item"][data-state="active"] * { color: #fff; }
+
+  /* surfaces */
+  body table thead, body .bg-surface-menu-bar { background-color: #f7f9fe; }
+}

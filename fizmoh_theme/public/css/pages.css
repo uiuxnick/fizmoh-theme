@@ -1,0 +1,96 @@
+/* Dashboards, reports, other views and HR. Builds on the colours set in desk.css. Light mode only. */
+html:not([data-theme="dark"]) {
+  --charts-label-color: #6b7593;
+  --charts-axis-line-color: #e5eaf5;
+  --charts-tooltip-bg: var(--fz-navy);
+  --charts-tooltip-label: #c7d3f5;
+  --charts-tooltip-title: #fff;
+  --charts-tooltip-value: #fff;
+  --kanban-column-bg: #edf1fa;
+  --kanban-new-card-bg: #e2e9f8;
+  --timeline-badge-bg: var(--fz-soft);
+
+  /* dashboards, number cards, charts */
+  .widget-group-title { font-family: var(--fz-head); font-weight: 700; color: var(--fz-ink); }
+  .widget.dashboard-widget-box { background: #fff; border: 1px solid var(--fz-line); }
+  .widget.dashboard-widget-box .widget-head { background: transparent; border-bottom: 1px solid #edf1f9; padding-bottom: 10px; }
+  .widget .widget-title { font-weight: 700; color: var(--fz-ink); }
+  .widget .widget-subtitle { color: var(--fz-muted); }
+  .widget.number-widget-box { position: relative; overflow: hidden; }
+  .widget.number-widget-box::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 4px; background: linear-gradient(180deg, #4c75f2, var(--fz-brand)); }
+  .number-widget-box .widget-title { font-family: var(--fz-font); font-size: 12.5px; font-weight: 600; color: var(--fz-muted); }
+  .number-widget-box .number { font-size: 26px; font-weight: 700; color: var(--fz-ink); letter-spacing: -.02em; }
+  .percentage-stat-area { font-weight: 600; }
+  .widget-control .btn, .chart-actions .btn { border-radius: 8px; }
+  .shortcut-widget-box .widget-title svg { stroke: var(--fz-blue); }
+  .links-widget-box .widget-title { font-size: 14px; }
+  .links-widget-box .link-item { border-radius: 8px; }
+  .quick-list-item:hover { background: #f4f7ff; border-radius: 8px; }
+  .onboarding-step.active, .onboarding-step:hover { background: var(--fz-soft); border-radius: 8px; }
+  .frappe-chart .legend-dataset-text, .frappe-chart .chart-label { font-family: var(--fz-font); }
+  .graph-svg-tip { border-radius: 10px; box-shadow: var(--fz-float); }
+
+  /* reports */
+  .report-wrapper, .report-view .result .datatable { background: #fff; border-radius: 14px; }
+  .report-view .page-form, .query-report .page-form { background: #fff; border: 1px solid var(--fz-line); border-radius: 12px; box-shadow: var(--fz-shadow); margin-bottom: 12px; }
+  .report-summary { background: #fff; padding: 14px 10px; margin-bottom: 12px; }
+  .summary-label { color: var(--fz-muted); font-weight: 600; font-size: 12px; }
+  .summary-value { font-family: var(--fz-head); font-size: 22px; letter-spacing: -.01em; }
+  .report-footer { color: var(--fz-muted); }
+  .datatable { --dt-primary-color: var(--fz-blue); --dt-border-color: var(--fz-line); --dt-header-cell-bg: #f7f9fe; --dt-selection-highlight-color: var(--fz-soft); --dt-cell-bg: #fff; }
+  .dt-scrollable { border-radius: 0 0 12px 12px; }
+  .dt-cell--focus .dt-cell__content { border-color: var(--fz-blue); }
+  .dt-row-filter input.dt-filter { border-radius: 7px; border: 1px solid var(--fz-field); background: #fff; }
+  .group-by-popover, .column-picker-dialog .column-list-item { border-radius: 10px; }
+  .tree-link:hover, .tree-node .tree-link.hover { background: var(--fz-soft); border-radius: 8px; }
+  .tree .tree-label { font-weight: 550; }
+
+  /* kanban, calendar, gantt, image view */
+  .kanban-column { border-radius: 14px; border: 1px solid var(--fz-line); }
+  .kanban-column-title, .kanban-column-title span { font-weight: 700; color: var(--fz-ink); }
+  .kanban-card { border: 1px solid var(--fz-line); border-radius: 12px; box-shadow: var(--fz-shadow); transition: box-shadow .18s, transform .18s; }
+  .kanban-card-wrapper:hover .kanban-card { transform: translateY(-1px); box-shadow: var(--fz-float); }
+  .fc { --fc-border-color: var(--fz-line); --fc-today-bg-color: #eef3ff; --fc-button-bg-color: #fff; --fc-button-border-color: var(--fz-field); --fc-button-text-color: #1b2849;
+        --fc-button-hover-bg-color: var(--fz-soft); --fc-button-hover-border-color: #bccbf3; --fc-button-active-bg-color: var(--fz-blue); --fc-button-active-border-color: var(--fz-blue);
+        --fc-event-bg-color: var(--fz-blue); --fc-event-border-color: var(--fz-blue); }
+  .fc .fc-toolbar-title { font-family: var(--fz-head); font-weight: 700; color: var(--fz-ink); }
+  .fc .fc-button { border-radius: 8px; font-weight: 600; }
+  .fc .fc-button:hover { color: var(--fz-brand); }
+  .fc .fc-button-primary:not(:disabled).fc-button-active { color: #fff; }
+  .fc-event { border-radius: 6px; }
+  .gantt .bar-progress { fill: var(--fz-blue); }
+  .gantt .bar { fill: #c9d6fb; }
+  .image-view-item { border-radius: 14px; border: 1px solid var(--fz-line); background: #fff; overflow: hidden; transition: box-shadow .18s, transform .18s; }
+  .image-view-item:hover { transform: translateY(-2px); box-shadow: var(--fz-float); }
+
+  /* form side panel and activity */
+  .form-sidebar-label, .sidebar-label { font-weight: 700; color: var(--fz-ink); }
+  .data-pill { border-radius: 999px; }
+  .attachment-row:hover, .user-action-row:hover { background: #f4f7ff; border-radius: 8px; }
+  .timeline-badge, .timeline-item .timeline-dot { color: var(--fz-brand); }
+  .timeline-message-box, .comment-box .ql-container { border: 1px solid var(--fz-line); border-radius: 12px; background: #fff; }
+  .activity-title { font-family: var(--fz-head); font-weight: 700; color: var(--fz-ink); }
+
+  /* filters, notifications, search, settings, setup wizard */
+  .filter-pill, .sidebar-action .dropdown-menu .dropdown-item { border-radius: 8px; }
+  .filter-pill.applied, .btn.filter-button.btn-primary-light { background: var(--fz-soft); color: var(--fz-brand); border-color: #bccbf3; }
+  .notification-item-tabs li.active { border-bottom-color: var(--fz-blue); color: var(--fz-blue); }
+  .notification-list-body .recent-item:hover { background: #f4f7ff; border-radius: 8px; }
+  .search-dialog .result .list-row:hover, .search-sidebar .list-link:hover { background: var(--fz-soft); border-radius: 8px; }
+  .settings-dialog .settings-dialog-sidebar { background: #f5f7fc; }
+  .settings-dialog-tab-item.active, .settings-dialog-tab-item:hover { background: var(--fz-soft); color: var(--fz-brand); border-radius: 8px; }
+  .settings-dialog-panel-title { font-family: var(--fz-head); font-weight: 700; }
+  .slides-wrapper .slide-wrapper { border-radius: 18px; border: 1px solid var(--fz-line); box-shadow: var(--fz-float); background: #fff; }
+  .slide-step-indicator.active, .slide-step-complete .slide-step-indicator { background: var(--fz-blue); }
+
+  /* HR: organisation chart, appraisal and feedback */
+  .hierarchy .node-card, .hierarchy-mobile .node-card { border-radius: 14px; border: 1px solid var(--fz-line); box-shadow: var(--fz-shadow); background: #fff; }
+  .hierarchy .node-card.active { border-color: var(--fz-blue); box-shadow: 0 0 0 3px #dce6ff; }
+  .hierarchy .node-card.active-child { border-color: #bccbf3; }
+  .hierarchy .node-name, .hierarchy-mobile .node-name { font-weight: 700; color: var(--fz-ink); }
+  .hierarchy .node-connections { color: var(--fz-blue); }
+  .feedback-content, .feedback-summary-section { border-radius: 14px; }
+  .rating-progress-bar, .progress-bar-cosmetic { background-color: var(--fz-blue); border-radius: 999px; }
+}
+
+@media (prefers-reduced-motion: reduce) { .kanban-card, .image-view-item { transition: none; } }

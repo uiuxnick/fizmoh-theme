@@ -1,0 +1,34 @@
+/* Module pages and dashboards. */
+.fz-module { margin: 4px 0 20px; }
+.fz-module-head { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; padding: 22px 24px; border-radius: 18px; color: #fff;
+  background: linear-gradient(120deg, var(--fz-accent) 0%, color-mix(in srgb, var(--fz-accent) 45%, #0a1b4d) 55%, #0a1b4d 100%); box-shadow: 0 16px 36px rgba(10, 27, 77, .2); }
+.fz-module-icon { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 14px; background: rgba(255, 255, 255, .16); }
+.fz-module-icon svg { width: 28px; height: 28px; }
+.fz-module-head > div { flex: 1 1 220px; }
+.fz-module-head h2 { margin: 0; color: #fff !important; font: 700 24px/1.2 "FZ Arabic", "FZ Heading", InterVariable, sans-serif; letter-spacing: -.02em; }
+.fz-module-head p { margin: 3px 0 0; color: rgba(255, 255, 255, .78); font-size: 13px; }
+.fz-module-head nav { display: flex; flex-wrap: wrap; gap: 8px; }
+.fz-module-head nav a { padding: 8px 14px; border-radius: 10px; border: 1px solid rgba(255, 255, 255, .22); background: rgba(255, 255, 255, .12); color: #fff; font-size: 13px; font-weight: 600; text-decoration: none; transition: background-color .15s, transform .15s; }
+.fz-module-head nav a:first-child { background: #fff; color: #0a1b4d; }
+.fz-module-head nav a:hover, .fz-module-head nav a:focus-visible { background: #fff; color: #0a1b4d; transform: translateY(-1px); text-decoration: none; }
+.fz-module-figures { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; margin-top: 14px; }
+.fz-module-figures a { position: relative; display: grid; gap: 2px; padding: 16px 20px; overflow: hidden; border-radius: 16px; border: 1px solid var(--border-color); background: var(--card-bg); box-shadow: var(--card-shadow); text-decoration: none; transition: transform .18s, box-shadow .18s; }
+.fz-module-figures a::after { content: ""; position: absolute; right: -22px; top: -22px; width: 74px; height: 74px; border-radius: 50%; background: var(--fz-accent); opacity: .1; }
+.fz-module-figures a:hover { transform: translateY(-2px); box-shadow: 0 14px 30px rgba(10, 27, 77, .14); text-decoration: none; }
+.fz-module-figures b { font: 700 28px/1.15 "FZ Heading", InterVariable, sans-serif; color: var(--heading-color); font-variant-numeric: tabular-nums; }
+.fz-module-figures span { color: var(--text-muted); font-size: 12.5px; font-weight: 600; }
+
+/* link cards and shortcuts */
+.desk-page .widget.links-widget-box { padding: 16px 12px 12px; border-top: 4px solid #2450d6; transition: box-shadow .18s, transform .18s; }
+.desk-page .widget.links-widget-box:hover { box-shadow: 0 14px 30px rgba(10, 27, 77, .13); transform: translateY(-2px); }
+.desk-page .links-widget-box .widget-head { padding: 0 8px 8px; border-bottom: 1px solid var(--border-color); }
+.desk-page .links-widget-box .widget-title { font-weight: 700; font-size: 14.5px; }
+.desk-page .links-widget-box .widget-body { padding-top: 6px; }
+.desk-page .links-widget-box .link-item { display: flex; align-items: center; justify-content: space-between; margin: 1px 0; padding: 7px 8px; border-radius: 9px; font-weight: 500; transition: background-color .12s, padding-left .12s; }
+.desk-page .links-widget-box .link-item:hover { background: #e8eeff; color: #133a96; padding-left: 12px; text-decoration: none; }
+.desk-page .links-widget-box .link-item .link-content { flex: 1; }
+.desk-page .widget.shortcut-widget-box { border-left: 4px solid #2450d6; padding: 16px; }
+.desk-page .ce-header, .desk-page .widget-group-title { font-weight: 700 !important; color: var(--heading-color) !important; }
+[data-theme="dark"] .desk-page .links-widget-box .link-item:hover { background: rgba(255, 255, 255, .08); color: #fff; }
+@media (max-width: 575px) { .fz-module-head { padding: 18px; } .fz-module-figures { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } }
+@media (prefers-reduced-motion: reduce) { .fz-module-figures a, .fz-module-head nav a, .desk-page .links-widget-box .link-item, .desk-page .widget.links-widget-box { transition: none; } }

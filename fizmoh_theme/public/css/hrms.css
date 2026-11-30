@@ -1,0 +1,64 @@
+/* FizMoh HR mobile app (/hrms). Light mode only; loaded after spa.css by inject.py. */
+html:not([data-theme="dark"]) {
+  --ion-background-color: #f3f6fd; --ion-tab-bar-color-selected: #2450d6; --ion-tab-bar-background-focused: #e8eeff;
+
+  /* top bar */
+  body ion-header .shadow-sm { background: linear-gradient(135deg, #0a1b4d 0%, #1b3fae 100%); border-radius: 0 0 20px 20px; padding-top: calc(1rem + env(safe-area-inset-top)); box-shadow: 0 8px 22px rgba(10, 27, 77, .25); }
+  body ion-header .shadow-sm :is(h2, a, svg, button) { color: #fff !important; }
+  body ion-header .shadow-sm button:hover { background: rgba(255, 255, 255, .14) !important; }
+
+  /* cards */
+  body ion-content .bg-white.rounded { border-radius: 16px; box-shadow: 0 4px 16px rgba(10, 27, 77, .07); }
+  body ion-content .py-6.px-4.bg-white.rounded { border-top: 4px solid #2450d6; }
+  body ion-content a.p-4 svg:first-child { color: #2450d6; }
+
+  /* check in / out */
+  body #open-checkin-modal { background: linear-gradient(135deg, #2450d6, #1b3fae) !important; color: #fff !important; border-radius: 12px; font-weight: 600; box-shadow: 0 8px 18px rgba(36, 80, 214, .35); }
+
+  /* bottom tabs */
+  body ion-tab-bar, body .bg-white:has(> ion-tab-bar) { box-shadow: 0 -6px 18px rgba(10, 27, 77, .08); }
+  body ion-tab-button.tab-selected, body ion-tab-button.tab-selected * { color: #2450d6 !important; }
+}
+
+/* sign-in screen: phone first, split screen on wide displays */
+html:not([data-theme="dark"]) body ion-content:has(> div.h-screen.justify-center.bg-white) { --padding-top: 0; --padding-bottom: 0; --padding-start: 0; --padding-end: 0; --background: #f3f6fd; }
+html:not([data-theme="dark"]) body ion-content > div.h-screen.justify-center.bg-white {
+  position: relative; width: 100%; min-height: 100%; height: auto; justify-content: flex-start; background: #f3f6fd; padding-bottom: 96px;
+  &::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 340px; border-radius: 0 0 36px 36px;
+    background: radial-gradient(90% 80% at 85% 0%, #3d6bf0 0%, transparent 60%), linear-gradient(150deg, #0a1b4d 0%, #1b3fae 100%); }
+  > div { position: relative; }
+  > div:first-child { gap: 0; padding-top: calc(48px + env(safe-area-inset-top)); }
+  > div:first-child > svg.h-8.w-8 { box-sizing: content-box; width: 11rem; height: 3rem; padding: 14px 26px; margin: 0 0 22px; border-radius: 18px; background: #fff url("../images/logo.png") center / 11rem auto no-repeat; box-shadow: 0 14px 34px rgba(4, 12, 40, .35); }
+  > div:first-child > svg.h-8.w-8 > * { display: none; }
+  > div:first-child > div { color: #fff; font-size: 1.7rem; font-weight: 700; letter-spacing: -.02em; }
+  > div:first-child::after { content: "Attendance \00B7  Leave \00B7  Payslips"; margin-top: 8px; color: #c3d1fb; font-size: .875rem; }
+  > div:nth-child(2) { box-sizing: border-box; width: calc(100% - 32px); max-width: 420px; margin-top: 32px; padding: 30px 24px 26px; border: 1px solid #e5eaf5; border-radius: 22px; background: #fff; box-shadow: 0 22px 50px rgba(10, 27, 77, .13); }
+  form label { color: #33406b; font-weight: 600; font-size: .8125rem; }
+  form input { height: 3rem; margin-top: 4px; padding: 0 14px; border: 1px solid #d9e0f2; border-radius: 12px; background: #f7f9fe; font-size: 16px; }
+  form input:focus { background: #fff; }
+  form button[type="submit"], form button.w-full, form .\!mt-6 { height: 3.1rem; border-radius: 12px; font-size: 1rem; font-weight: 700; color: #fff !important; background: linear-gradient(135deg, #2450d6, #1b3fae) !important; box-shadow: 0 12px 24px rgba(36, 80, 214, .32); }
+  form a { color: #2450d6; font-weight: 600; text-decoration: none; }
+}
+@media (min-width: 900px) {
+  html:not([data-theme="dark"]) body ion-content > div.h-screen.justify-center.bg-white {
+    justify-content: center; padding: 48px 0 48px 52%; background: #fff;
+    &::before { content: "Your workday,\A in one place."; white-space: pre; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; width: 52%; height: 100%; border-radius: 0; padding: 0 0 120px 7%;
+      color: #fff; font: 700 clamp(2.2rem, 3.6vw, 3.5rem)/1.16 "FZ Heading", InterVariable, sans-serif; letter-spacing: -.025em; }
+    &::after { content: "\2713\2003 Check in and out from your phone\A\2713\2003 Apply for leave and follow approvals\A\2713\2003 View and download your payslips\A\2713\2003 Claim expenses in a few taps"; white-space: pre; position: absolute; left: 7%; top: calc(50% + 40px); color: #d5dfff; font-size: 1.05rem; line-height: 2.35; }
+    > div:first-child { padding-top: 0; }
+    > div:first-child > svg.h-8.w-8 { box-shadow: none; padding: 0; margin-bottom: 20px; }
+    > div:first-child > div { color: #0a1b4d; font-size: 1.9rem; }
+    > div:first-child::after { content: "Sign in with your work email"; color: #6b779f; }
+    > div:nth-child(2) { margin-top: 22px; border: 0; box-shadow: none; padding: 0 24px; }
+  }
+}
+
+/* install button and instructions (hrms_install.js) */
+.fz-install { position: fixed; right: 14px; bottom: calc(76px + env(safe-area-inset-bottom)); z-index: 50; padding: 11px 18px; border: 0; border-radius: 999px; font-weight: 700; font-size: 13px; color: #fff; background: #0a1b4d; box-shadow: 0 10px 24px rgba(10, 27, 77, .35); }
+.fz-sheet { position: fixed; inset: 0; z-index: 30000; display: flex; align-items: flex-end; justify-content: center; background: rgba(10, 27, 77, .5); }
+.fz-sheet > div { width: 100%; max-width: 420px; padding: 24px 24px calc(24px + env(safe-area-inset-bottom)); border-radius: 22px 22px 0 0; background: #fff; color: #0a1b4d; text-align: center; }
+.fz-sheet img { width: 72px; height: 72px; margin: 0 auto 8px; }
+.fz-sheet h2 { font-size: 19px; font-weight: 700; }
+.fz-sheet ol { margin: 14px 0 18px; padding-left: 22px; list-style: decimal; text-align: left; line-height: 2; font-size: 14px; }
+.fz-sheet button { width: 100%; height: 44px; border: 0; border-radius: 11px; font-weight: 600; color: #fff; background: #2450d6; }
+.fz-sheet a { display: block; margin: 0 0 14px; font-weight: 700; font-size: 14px; color: #2450d6; }

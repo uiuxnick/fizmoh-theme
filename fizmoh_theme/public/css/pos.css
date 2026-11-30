@@ -1,0 +1,28 @@
+/* POS screen. Builds on spa.css; added to /pos only. Light mode only. */
+html:not([data-theme="dark"]) {
+  body .bg-gray-50 { background-color: #f3f5fb; }
+
+  /* category tabs */
+  body button.snap-start.flex-shrink-0 { border-radius: 999px !important; border: 1px solid #d5ddee !important; background: #fff; color: #26304d; font-weight: 600; padding: .5rem 1rem; gap: .35rem; }
+  body button.snap-start.flex-shrink-0:hover { border-color: #2450d6 !important; color: #133a96; }
+  body button.snap-start.flex-shrink-0.border-blue-500 { background: #0a1b4d !important; border-color: #0a1b4d !important; color: #fff !important; box-shadow: 0 6px 14px rgba(10, 27, 77, .25); }
+
+  /* product tiles */
+  body div.group.relative.cursor-pointer.rounded-lg { border-radius: 16px; border-color: #e5eaf5; padding: .5rem; box-shadow: 0 1px 2px rgba(16, 26, 54, .05); transition: transform .15s, box-shadow .15s, border-color .15s; }
+  body div.group.relative.cursor-pointer.rounded-lg:hover { transform: translateY(-3px); border-color: #2450d6; box-shadow: 0 14px 28px rgba(10, 27, 77, .15); }
+  body div.group.relative.cursor-pointer.rounded-lg:active { transform: scale(.98); }
+  body div.group.relative.cursor-pointer.rounded-lg .aspect-square { border-radius: 12px; }
+  body div.group.relative.cursor-pointer.rounded-lg h3 { font-weight: 700; color: #101a36; }
+
+  /* search and fields */
+  body input[type="text"], body input[type="search"], body input[type="number"] { border-radius: 10px; }
+
+  /* cart actions */
+  body button.flex-1.font-bold.bg-blue-600 { border-radius: 12px; min-height: 48px; font-size: 14px; background: linear-gradient(135deg, #2450d6, #133a96) !important; box-shadow: 0 10px 22px rgba(36, 80, 214, .35) !important; }
+  body .bg-gradient-to-r.from-blue-50.to-indigo-50 { background: #0a1b4d; border-radius: 12px; color: #fff; }
+  body .bg-gradient-to-r.from-blue-50.to-indigo-50 * { color: #fff !important; }
+
+  /* dialogs */
+  body [role="dialog"] .rounded-lg, body [role="dialog"].rounded-lg { border-radius: 16px; }
+}
+@media (prefers-reduced-motion: reduce) { body div.group.relative.cursor-pointer.rounded-lg { transition: none; } }

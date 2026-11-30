@@ -1,0 +1,65 @@
+/* Login, sign up and password screens only; the rest of the website is untouched. */
+body[data-path="login"], body[data-path="update-password"] {
+  --fz-navy: #0a1b4d; --fz-blue: #2450d6; --fz-field: #d5ddee;
+  font-family: "FZ Arabic", InterVariable, Inter, sans-serif;
+  background: #f5f7fc; min-height: 100vh;
+
+  .page-content-wrapper { min-height: 100vh; padding: 24px 16px; display: flex; align-items: center; justify-content: center; }
+  .page-content-wrapper > .container, .page-content-wrapper main { width: 100%; }
+  .navbar, .web-footer, footer { display: none; }
+
+  .page-card {
+    background: #fff; max-width: 420px; padding: 36px 34px; border: 1px solid #e5eaf5; border-radius: 18px;
+    box-shadow: 0 24px 60px rgba(10, 27, 77, .12), 0 2px 8px rgba(10, 27, 77, .06);
+  }
+  .page-card-head { align-items: center; text-align: center; gap: 22px; }
+  .page-card-head img.app-logo { max-height: 52px; max-width: 220px; width: auto; }
+  .page-card-head h4 { font-family: "FZ Arabic", "FZ Heading", sans-serif; font-size: 24px; font-weight: 700; color: #101a36; text-align: center; letter-spacing: -.015em; }
+  .page-card-subtitle { text-align: center; color: #56617f; }
+
+  .page-card .form-label { color: #3b4666; font-weight: 600; font-size: 12.5px; }
+  .page-card .page-card-body input.form-control {
+    height: 44px; font-size: 14px; border: 1px solid var(--fz-field); border-radius: 10px; background: #fff; color: #101a36;
+  }
+  .page-card .page-card-body input.form-control:focus { border-color: var(--fz-blue); box-shadow: 0 0 0 4px #dce6ff; }
+  .page-card .invalid input.form-control { border-color: #d64545; }
+  .page-card .field-icon { left: 13px; }
+  .page-card .email-field input, .page-card .password-field input { padding-left: 40px; }
+  .page-card .toggle-password { right: 13px; left: auto; }
+  .page-card .forgot-password-message a { color: var(--fz-blue); font-weight: 600; }
+
+  .page-card .page-card-actions :is(.btn-login, .btn-ldap-login, .btn-forgot, .btn-signup, .btn-update) {
+    height: 44px; font-size: 14px; font-weight: 600; border-radius: 10px; color: #fff; background: var(--fz-blue); border: 0;
+    box-shadow: 0 8px 18px rgba(36, 80, 214, .3); transition: background-color .15s, transform .1s;
+  }
+  .page-card .page-card-actions :is(.btn-login, .btn-ldap-login, .btn-forgot, .btn-signup, .btn-update):hover { background: #1b3fae; color: #fff; }
+  .page-card .page-card-actions :is(.btn-login, .btn-forgot):active { transform: translateY(1px); }
+  .page-card .page-card-actions .btn-signup:disabled { background: #9fb0e6; box-shadow: none; }
+  .page-card .page-card-actions .btn-login-option {
+    height: 42px; border-radius: 10px; background: #fff; border: 1px solid var(--fz-field); color: #1b2849; font-weight: 600;
+  }
+  .page-card .page-card-actions .btn-login-option:hover { background: #e8eeff; border-color: #bccbf3; color: #133a96; }
+  .sign-up-message a { color: var(--fz-blue); font-weight: 600; }
+}
+
+@media (min-width: 992px) {
+  body[data-path="login"], body[data-path="update-password"] { padding-left: 42vw; }
+  body[data-path="login"]::before, body[data-path="update-password"]::before {
+    content: "Your business, in one place."; position: fixed; inset: 0 auto 0 0; width: 42vw; box-sizing: border-box;
+    display: flex; align-items: center; padding: 0 5vw 64px; color: #fff;
+    font: 700 clamp(24px, 2.6vw, 40px)/1.25 "FZ Heading", InterVariable, sans-serif; letter-spacing: -.02em;
+    background: radial-gradient(120% 90% at 0% 0%, #2450d6 0%, #133a96 34%, #0a1b4d 72%);
+  }
+  body[data-path="login"]::after, body[data-path="update-password"]::after {
+    content: "Sales, stock, accounts and people."; position: fixed; left: 5vw; width: 32vw; top: calc(50% + 40px);
+    color: #b9c6ee; font: 400 15px/1.6 InterVariable, sans-serif; z-index: 1;
+  }
+}
+@media (max-width: 575px) {
+  body[data-path="login"] .page-content-wrapper, body[data-path="update-password"] .page-content-wrapper { padding: 0; }
+  body[data-path="login"] .page-card, body[data-path="update-password"] .page-card { border: 0; border-radius: 0; box-shadow: none; max-width: 100%; }
+}
+
+/* the standard login styles are more specific than ours for these two */
+body[data-path="login"] .page-card .page-card-body .form-label { color: #3b4666; font-weight: 600; }
+body[data-path="login"] .page-card .page-card-body .forgot-password-message a { color: #2450d6; font-weight: 600; }

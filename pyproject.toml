@@ -1,0 +1,22 @@
+[project]
+name = "fizmoh_theme"
+description = "Modern desk theme for ERPNext v16 and Frappe: home dashboard, side menu, login page and mobile app styling"
+readme = "README.md"
+license = { file = "LICENSE" }
+authors = [{ name = "FizMoh", email = "support@fizmoh.cloud" }]
+requires-python = ">=3.10"
+keywords = ["erpnext", "erpnext-theme", "frappe", "frappe-theme", "frappe-app", "erpnext-v16", "desk-theme", "dashboard", "frappe-hr"]
+dynamic = ["version"]
+
+[project.urls]
+Homepage = "https://fizmoh.cloud"
+Repository = "https://github.com/uiuxnick/fizmoh-theme"
+Issues = "https://github.com/uiuxnick/fizmoh-theme/issues"
+
+[build-system]
+requires = ["flit_core >=3.4,<4"]
+build-backend = "flit_core.buildapi"
+
+[tool.bench.frappe-dependencies]
+frappe = ">=16.0.0,<17.0.0"
+erpnext = ">=16.0.0,<17.0.0"
