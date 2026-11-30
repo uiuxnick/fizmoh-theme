@@ -117,7 +117,7 @@ Issues and pull requests are welcome: [open an issue](https://github.com/uiuxnic
 
 ## License
 
-Code: [MIT](LICENSE). Fonts: [SIL Open Font License](fizmoh_theme/public/fonts/OFL.txt). The FizMoh name and logo are brand assets and are not licensed for reuse.
+Code: [MIT](LICENSE). Fonts: [SIL Open Font License](fizmoh_theme/public/fonts/OFL.txt). The FizMoh name and logo are brand assets and are not licensed for reuse: see [NOTICE](NOTICE.md).
 
 ---
 
